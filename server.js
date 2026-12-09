@@ -116,6 +116,7 @@ app.get("/webhook", (req, res) => {
 
 // Receive WhatsApp events. Return quickly; process messages after acknowledging.
 app.post("/webhook", (req, res) => {
+  console.log("META WEBHOOK POST RECEIVED");
   if (!validMetaSignature(req)) return res.sendStatus(401);
 
   const body = req.body;
